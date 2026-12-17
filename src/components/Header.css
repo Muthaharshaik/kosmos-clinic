@@ -1,0 +1,153 @@
+.header {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 100;
+}
+
+/* Background + blur live on a pseudo-element. Putting backdrop-filter on
+   .header itself would make it the containing block for the fixed mobile
+   menu, shrinking the menu to the header's height. */
+.header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: rgba(245, 240, 231, 0.92);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 6px 30px rgba(24, 61, 50, 0.08);
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+
+.header--scrolled::before { opacity: 1; }
+
+.header__container {
+  max-width: 1240px;
+  margin: auto;
+  padding: 18px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  transition: padding 0.35s;
+}
+
+.header--scrolled .header__container {
+  padding-block: 12px;
+}
+
+/* Logo */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--green);
+  text-decoration: none;
+}
+.logo--light { color: var(--cream); }
+.logo__mark { width: 30px; height: 36px; }
+.logo__text { display: flex; flex-direction: column; line-height: 1; }
+.logo__text strong {
+  font-family: var(--serif);
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: 4px;
+}
+.logo__text small {
+  font-size: 8.5px;
+  letter-spacing: 2.6px;
+  margin-top: 4px;
+  font-weight: 500;
+}
+
+/* Nav */
+.header__nav {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.header__nav a {
+  position: relative;
+  text-decoration: none;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 500;
+  padding: 4px 0;
+}
+
+.header__nav a:not(.btn)::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1.5px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.3s;
+}
+
+.header__nav a:not(.btn):hover { color: var(--gold-dark); }
+.header__nav a:not(.btn):hover::after { transform: scaleX(1); transform-origin: left; }
+
+.header__actions { display: flex; align-items: center; gap: 18px; }
+
+.header__phone {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--green);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.header__toggle,
+.header__mobile-cta { display: none; }
+
+.header__toggle {
+  background: none;
+  border: none;
+  color: var(--green);
+  cursor: pointer;
+  padding: 4px;
+}
+
+@media (max-width: 1140px) {
+  .header__phone span { display: none; }
+}
+
+@media (max-width: 960px) {
+  .header__toggle { display: inline-flex; }
+  .header__appointment { display: none; }
+
+  .header__nav {
+    position: fixed;
+    inset: 0;
+    top: 0;
+    z-index: -1;
+    flex-direction: column;
+    justify-content: center;
+    gap: 26px;
+    background: var(--cream);
+    transform: translateY(-100%);
+    visibility: hidden;
+    transition: transform 0.45s cubic-bezier(0.7, 0, 0.2, 1), visibility 0s linear 0.45s;
+  }
+  .header__nav--open {
+    transform: translateY(0);
+    visibility: visible;
+    transition: transform 0.45s cubic-bezier(0.7, 0, 0.2, 1), visibility 0s;
+  }
+  .header__nav a { font-size: 20px; font-family: var(--serif); }
+  .header__mobile-cta { display: inline-flex; margin-top: 10px; font-family: var(--sans) !important; font-size: 15px !important; }
+}
+
+/* Menu button keeps its white text (overrides .header__nav a colour) */
+.header__nav a.btn--primary { color: var(--white); }
+.header__nav a.btn--primary:hover { color: var(--white); }
+
+/* Hide the scrolled background while the full-screen menu is open */
+.header--open::before { opacity: 0; }
