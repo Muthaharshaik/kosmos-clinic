@@ -8,7 +8,7 @@ export const clinic = {
   tagline: 'Skin & Hair Clinic',
   phone: '+91 63005 30676', // PLACEHOLDER
   whatsapp: '9163005 30676', // PLACEHOLDER – digits only, with country code
-  address: 'Road No. 1, Banjara Hills, Hyderabad, Telangana', // PLACEHOLDER
+  address: 'Pillar No 1134, Street No. 1, RTC Cross Road, Chikkadpally, Himayatnagar, Hyderabad, Telangana 500020', // PLACEHOLDER
   mapQuery: 'Kosmos Skin & Hair Clinic', // used for the Google Maps embed
   hours: [
     { days: 'Mon – Sat', time: '10:00 AM – 8:00 PM' }, // PLACEHOLDER
