@@ -312,7 +312,7 @@ export const Footer = () => (
     </div>
     <div className="container footer__bottom">
       <span>© {year} {clinic.name} {clinic.tagline}. All rights reserved.</span>
-      <span>Designed with 💗</span>
+      <span>Designed with 💗 by Tflyind.com</span>
     </div>
   </footer>
 )

@@ -12,7 +12,7 @@ export const clinic = {
   email: 'info@drnaveenaskinclinic.in', // PLACEHOLDER
   instagram: 'https://www.instagram.com/drnaveenasskinclinic/',
   address: 'Ground floor, Presido towers, B272, near Mini Bypass Road, Srihari Nagar, Ramalinga Puram, Nellore, Andhra Pradesh 524003',
-  city: 'Hyderabad',
+  city: 'Nellore',
   mapQuery: "Dr. Naveena's Skin clinic",
   hours: [
     { days: 'Mon – Sat', time: '10:00 AM – 8:00 PM' }, // PLACEHOLDER
