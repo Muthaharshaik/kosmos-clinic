@@ -5,7 +5,7 @@ import { Icon } from './Icon'
 const points = [
   'Root-cause diagnosis, not quick fixes',
   'Transparent pricing — no hidden costs',
-  'Hygienic, calm and private clinic',
+  'Hygienic, calm and private clinic space',
   'Follow-up care included in every plan',
 ]
 
@@ -14,30 +14,30 @@ export const About = () => (
     <div className="container about__grid">
       <div className="about__visual reveal">
         <div className="about__card about__card--main">
-          <span className="about__years">8+</span>
+          <span className="about__years">5+</span>
           <span>Years of trusted<br />skin & hair care</span>
         </div>
         <div className="about__card about__card--accent">
           <Icon name="Leaf" size={30} />
-          <p>“Healthy skin is a reflection of overall wellness.”</p>
+          <p>"Healthy skin is a reflection of overall wellness."</p>
         </div>
-        {/* <div className="about__ring" /> */}
       </div>
 
       <div className="about__content reveal" style={{ '--delay': '0.1s' }}>
         <span className="eyebrow">About {clinic.name}</span>
         <h2>Where medical expertise meets <em>gentle, personal</em> care</h2>
         <p>
-          {clinic.name} {clinic.tagline} is a dermatologist-led clinic dedicated to helping you feel
-          confident in your own skin. We combine clinical precision with a warm, unhurried approach —
-          taking the time to understand your concerns before recommending any treatment.
+          {clinic.fullName} is a board-certified, dermatologist-led clinic in {clinic.city} dedicated
+          to helping you feel confident in your own skin. Equipped with state-of-the-art technology
+          including Celluma LED therapy, we combine clinical precision with a warm, unhurried
+          approach — taking the time to understand your concerns before recommending any treatment.
         </p>
         <ul className="checklist">
           {points.map((p) => (
             <li key={p}><CircleCheck size={20} /> {p}</li>
           ))}
         </ul>
-        <a href="#appointment" className="btn btn--primary">Meet Our Experts</a>
+        <a href="#appointment" className="btn btn--primary">Book a Consultation</a>
       </div>
     </div>
 

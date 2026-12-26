@@ -35,9 +35,9 @@ export const Doctors = () => (
   <section id="doctors" className="section doctors">
     <div className="container">
       <div className="section__head reveal">
-        <span className="eyebrow">Our Specialists</span>
-        <h2>Meet the experts behind <em>your glow</em></h2>
-        <p>Qualified dermatologists and trichologists who treat every patient like family.</p>
+        <span className="eyebrow">Your Dermatologist</span>
+        <h2>Meet <em>Dr. Naveena</em></h2>
+        <p>Board-certified dermatologist specialising in skin, hair and aesthetic care.</p>
       </div>
       <div className="doctors__grid">
         {doctors.map((d, i) => (
@@ -50,6 +50,11 @@ export const Doctors = () => (
               <span className="doctor__role">{d.role}</span>
               <p>{d.qual}</p>
               <small>{d.exp}</small>
+              {clinic.instagram && (
+                <a className="insta-link" href={clinic.instagram} target="_blank" rel="noreferrer" style={{ marginTop: 14, display: 'inline-flex' }}>
+                  Follow on Instagram →
+                </a>
+              )}
             </div>
           </article>
         ))}
@@ -158,7 +163,7 @@ export const Faq = () => {
 export const Appointment = () => {
   const [form, setForm] = useState({ name: '', phone: '', concern: '', date: '' })
   const [sent, setSent] = useState(false)
-  const allTreatments = [...treatments.skin, ...treatments.hair].map((t) => t.title)
+  const allTreatments = [...treatments.skin, ...treatments.hair, ...(treatments.aesthetic || [])].map((t) => t.title)
 
   const update = (e) => setForm({ ...form, [e.target.name]: e.target.value })
 
@@ -181,7 +186,7 @@ export const Appointment = () => {
       <div className="container appointment__box reveal">
         <div className="appointment__info">
           <span className="eyebrow eyebrow--light">Book an Appointment</span>
-          <h2>Start your journey to <em>confident skin</em> today</h2>
+          <h2>Start your journey to <em>glowing skin</em> today</h2>
           <p>Fill in your details and we'll confirm your slot on WhatsApp within minutes.</p>
           <div className="appointment__contacts">
             <a href={tel}><Phone size={18} /> {clinic.phone}</a>
@@ -242,7 +247,9 @@ export const Contact = () => (
         <ul className="contact__list">
           <li><MapPin size={20} /><div><strong>Address</strong><span>{clinic.address}</span></div></li>
           <li><Phone size={20} /><div><strong>Phone</strong><a href={tel}>{clinic.phone}</a></div></li>
-          <li><Mail size={20} /><div><strong>Email</strong><a href={`mailto:${clinic.email}`}>{clinic.email}</a></div></li>
+          {clinic.email && (
+            <li><Mail size={20} /><div><strong>Email</strong><a href={`mailto:${clinic.email}`}>{clinic.email}</a></div></li>
+          )}
           <li>
             <Clock size={20} />
             <div>
@@ -251,14 +258,21 @@ export const Contact = () => (
             </div>
           </li>
         </ul>
-        <a
-          className="btn btn--primary"
-          href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(clinic.mapQuery)}`}
-          target="_blank"
-          rel="noreferrer"
-        >
-          Get Directions <ArrowRight size={16} />
-        </a>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
+          <a
+            className="btn btn--primary"
+            href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(clinic.mapQuery)}`}
+            target="_blank"
+            rel="noreferrer"
+          >
+            Get Directions <ArrowRight size={16} />
+          </a>
+          {clinic.instagram && (
+            <a className="btn btn--ghost" href={clinic.instagram} target="_blank" rel="noreferrer">
+              Follow on Instagram
+            </a>
+          )}
+        </div>
       </div>
       <div className="contact__map reveal" style={{ '--delay': '0.1s' }}>
         <iframe
@@ -278,7 +292,7 @@ export const Footer = () => (
     <div className="container footer__grid">
       <div className="footer__brand">
         <Logo light />
-        <p>Dermatologist-led skin & hair care, personalised for you. Look good, feel confident.</p>
+        <p>Board-certified dermatologist offering advanced skin, hair & aesthetic care. Look good, feel confident.</p>
       </div>
       <div>
         <h4>Skin</h4>
@@ -291,13 +305,14 @@ export const Footer = () => (
       <div>
         <h4>Contact</h4>
         <a href={tel}>{clinic.phone}</a>
-        <a href={`mailto:${clinic.email}`}>{clinic.email}</a>
+        {clinic.email && <a href={`mailto:${clinic.email}`}>{clinic.email}</a>}
+        {clinic.instagram && <a href={clinic.instagram} target="_blank" rel="noreferrer">Instagram</a>}
         <span>{clinic.hours[0].days}: {clinic.hours[0].time}</span>
       </div>
     </div>
     <div className="container footer__bottom">
       <span>© {year} {clinic.name} {clinic.tagline}. All rights reserved.</span>
-      <span>Designed with care By Tflyind.com</span>
+      <span>Designed with 💗</span>
     </div>
   </footer>
 )

@@ -9,14 +9,14 @@ export const Hero = () => (
     <div className="container hero__grid">
       <div className="hero__content reveal">
         <span className="eyebrow">
-          <Sparkles size={14} /> Dermatologist-led Skin & Hair Care
+          <Sparkles size={14} /> Board-Certified Dermatologist
         </span>
         <h1>
-          Reveal the <em>healthiest</em> version of your skin & hair
+          Your skin deserves <em>expert</em> care
         </h1>
         <p className="hero__lead">
           Advanced, science-backed treatments for acne, pigmentation, hair fall and
-          anti-ageing — personalised by expert dermatologists at {clinic.name}.
+          aesthetic care — personalised by {clinic.name} in {clinic.city}.
         </p>
 
         <div className="hero__ctas">
@@ -44,32 +44,43 @@ export const Hero = () => (
 
       <div className="hero__visual reveal" style={{ '--delay': '0.15s' }}>
         <div className="hero__arch">
+          {/* Woman silhouette SVG in pink */}
           <svg viewBox="0 0 200 260" className="hero__silhouette" aria-hidden="true">
             <defs>
               <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stopColor="#2c6a55" />
-                <stop offset="1" stopColor="#183D32" />
+                <stop offset="0" stopColor="#e91e8c" />
+                <stop offset="1" stopColor="#d6006c" />
+              </linearGradient>
+              <linearGradient id="lg2" x1="0" y1="0" x2="0.5" y2="1">
+                <stop offset="0" stopColor="#ff87b2" />
+                <stop offset="1" stopColor="#d6006c" />
               </linearGradient>
             </defs>
-            <path d="M110 18c-40 30-62 72-55 120 5 36 26 62 52 82-14-46-6-96 22-140 16-26 18-44-19-62z" fill="url(#lg)" />
-            <path d="M84 60c-22 26-30 58-24 92" stroke="#e9dcc4" strokeWidth="2" fill="none" opacity=".5" />
-            <path d="M150 150c-30 4-50 28-52 62 30-2 52-26 52-62z" fill="#C9A86A" />
-            <path d="M160 40l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" fill="#C9A86A" />
+            {/* Circle frame */}
+            <circle cx="100" cy="130" r="85" fill="none" stroke="url(#lg)" strokeWidth="3" opacity="0.6" />
+            {/* Hair flowing */}
+            <path d="M120 55c-12 10-22 28-20 52 1 14 6 26 14 35-4-20-2-42 8-60 6-10 8-18 -2-27z" fill="url(#lg)" />
+            <path d="M130 130c-14 2-24 14-26 32 14 0 26-12 26-32z" fill="url(#lg2)" />
+            {/* Face silhouette */}
+            <path d="M95 80c-16 20-20 48-14 76" stroke="#ff87b2" strokeWidth="1.5" fill="none" opacity=".4" />
+            {/* Sparkle */}
+            <path d="M145 60l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="#ff87b2" />
+            <path d="M70 180l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z" fill="#d6006c" opacity=".5" />
           </svg>
         </div>
 
         <div className="float-card float-card--top">
           <ShieldCheck size={22} />
           <div>
-            <strong>US-FDA Approved</strong>
-            <small>Lasers & technology</small>
+            <strong>State-of-the-Art</strong>
+            <small>Celluma LED & Lasers</small>
           </div>
         </div>
         <div className="float-card float-card--bottom">
           <CalendarCheck size={22} />
           <div>
-            <strong>Same-day Slots</strong>
-            <small>Book in under a minute</small>
+            <strong>Easy Booking</strong>
+            <small>Call, WhatsApp or online</small>
           </div>
         </div>
         <div className="float-badge">

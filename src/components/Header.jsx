@@ -1,26 +1,23 @@
 import { useEffect, useState } from 'react'
 import { Menu, X, Phone } from 'lucide-react'
 import { clinic } from '../data/clinic'
+import logo from '../assets/dr-naveena-logo.png'
 import './Header.css'
 
 const links = [
   { href: '#home', label: 'Home' },
   { href: '#about', label: 'About' },
   { href: '#treatments', label: 'Treatments' },
-  { href: '#doctors', label: 'Our Doctors' },
+  { href: '#doctors', label: 'Dr. Naveena' },
   { href: '#reviews', label: 'Reviews' },
   { href: '#contact', label: 'Contact' },
 ]
 
 export const Logo = ({ light = false }) => (
-  <a href="#home" className={`logo ${light ? 'logo--light' : ''}`} aria-label="Kosmos Skin & Hair Clinic">
-    <svg className="logo__mark" viewBox="0 0 40 48" aria-hidden="true">
-      <path d="M22 2c-9 8-14 18-12 30 1 6 4 10 8 13-2-8-1-17 4-25 3-5 5-11 0-18z" fill="currentColor" />
-      <path d="M30 26c-6 1-11 6-12 13 6 0 12-5 12-13z" fill="var(--gold)" />
-      <path d="M33 5l1 3 3 1-3 1-1 3-1-3-3-1 3-1z" fill="var(--gold)" />
-    </svg>
+  <a href="#home" className={`logo ${light ? 'logo--light' : ''}`} aria-label="Dr. Naveena's Skin & Hair Clinic">
+    <img src={logo} alt="" className="logo__img" />
     <span className="logo__text">
-      <strong>KOSMOS</strong>
+      <strong>DR. NAVEENA'S</strong>
       <small>SKIN & HAIR CLINIC</small>
     </span>
   </a>

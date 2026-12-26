@@ -4,8 +4,9 @@ import { treatments } from '../data/clinic'
 import { Icon } from './Icon'
 
 const tabs = [
-  { key: 'skin', label: 'Skin Treatments' },
-  { key: 'hair', label: 'Hair Treatments' },
+  { key: 'skin', label: 'Skin Care' },
+  { key: 'hair', label: 'Hair Care' },
+  { key: 'aesthetic', label: 'Aesthetic' },
 ]
 
 export const Treatments = () => {
@@ -17,7 +18,7 @@ export const Treatments = () => {
         <div className="section__head reveal">
           <span className="eyebrow eyebrow--light">Our Treatments</span>
           <h2>Advanced care for every <em>skin & hair</em> concern</h2>
-          <p>From stubborn acne to thinning hair, our specialists use proven, modern techniques tailored to you.</p>
+          <p>From stubborn acne to thinning hair, Dr. Naveena uses proven, modern techniques tailored to you.</p>
         </div>
 
         <div className="tabs reveal" role="tablist">
